@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThoughtDump - Anonymous Thoughts</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>💭 ThoughtDump</h1>
+      <p class="tagline">Share your thoughts anonymously</p>
+      <div class="user-info">
+        <span>Your username: <strong id="userUsername">Loading...</strong></span>
+        <button id="newUserBtn" class="btn-secondary btn-small">New Identity</button>
+      </div>
+    </header>
+
+    <!-- Post Creator -->
+    <section class="post-creator">
+      <div class="creator-card">
+        <h2>What's on your mind?</h2>
+        <textarea 
+          id="postContent" 
+          placeholder="Share your thoughts... (max 500 characters)"
+          maxlength="500"
+          rows="4"
+        ></textarea>
+        <div class="creator-footer">
+          <div class="char-counter">
+            <span id="charCount">0</span>/500
+          </div>
+          <input 
+            type="text" 
+            id="tagsInput" 
+            placeholder="Add tags (e.g., #rant #advice)"
+            class="tags-input"
+          >
+          <button id="submitBtn" class="btn-primary">Post</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Posts Feed -->
+    <section class="feed">
+      <div id="postsContainer" class="posts-container">
+        <!-- Posts will be loaded here -->
+        <div class="loading">Loading posts...</div>
+      </div>
+    </section>
+
+    <!-- Modal for Comments -->
+    <div id="commentModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Comments</h3>
+          <button class="btn-close" id="closeModal">&times;</button>
+        </div>
+        <div id="commentsContainer" class="comments-container">
+          <!-- Comments will be loaded here -->
+        </div>
+        <div class="comment-form">
+          <input 
+            type="text" 
+            id="commentUsername" 
+            placeholder="Your anonymous name"
+            readonly
+          >
+          <textarea 
+            id="commentContent" 
+            placeholder="Add a comment..."
+            rows="2"
+            maxlength="200"
+          ></textarea>
+          <button id="submitCommentBtn" class="btn-primary btn-small">Comment</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>ThoughtDump v1.0 - Share your thoughts, stay anonymous</p>
+      <div class="footer-links">
+        <a href="#" onclick="toggleDarkMode(); return false;">🌙 Toggle Dark Mode</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
